@@ -57,7 +57,7 @@
       actions.append(a);
     };
     const mapUrl = e.mapUrl || (place.length ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.join(", "))}` : "");
-    if (mapUrl) link("Open map", mapUrl, "btn");
+    if (mapUrl) link("Get location", mapUrl, "btn");
     const query = new URLSearchParams({
       action: "TEMPLATE",
       text: `${cfg.bride.name} & ${cfg.groom.name} – ${e.title}`,

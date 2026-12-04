@@ -14,9 +14,9 @@ window.WEDDING = {
       start: "2027-01-27T18:30:00+05:30",
       end: "2027-01-27T22:00:00+05:30", // used for "Add to calendar" and the countdown
       timeLabel: "6:30 PM onwards",
-      venue: "",   // e.g. "ABC Mahal"
-      address: "", // e.g. "12, Main Road, Chennai"
-      mapUrl: ""   // paste a Google Maps share link
+      venue: "T.P.R. Thirumana Nilayam", // add the full address on the line below if you like
+      address: "",
+      mapUrl: "https://maps.app.goo.gl/9sdzby1VyrL275DRA" // opens from the "Get location" button
     },
     {
       id: "marriage",
@@ -24,9 +24,9 @@ window.WEDDING = {
       start: "2027-01-28T04:30:00+05:30",
       end: "2027-01-28T06:00:00+05:30",
       timeLabel: "4:30 AM – 6:00 AM",
-      venue: "",
+      venue: "T.P.R. Thirumana Nilayam",
       address: "",
-      mapUrl: ""
+      mapUrl: "https://maps.app.goo.gl/9sdzby1VyrL275DRA"
     }
   ],
 
