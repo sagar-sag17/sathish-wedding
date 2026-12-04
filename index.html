@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Keerthana &amp; Sathish · Wedding Invitation</title>
+  <meta name="description" content="You are warmly invited to the reception and marriage of Keerthana and Sathish.">
+  <meta property="og:title" content="Keerthana &amp; Sathish · Wedding Invitation">
+  <meta property="og:description" content="You are warmly invited. Open to scratch and reveal the date!">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#7a1f35">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>🌹</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Mea+Culpa&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <canvas id="petals" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="thoranam" data-art="thoranam" aria-hidden="true"></div>
+      <div class="bouquet bouquet-tl" data-art="bouquet" aria-hidden="true"></div>
+      <div class="bouquet bouquet-tr" data-art="bouquet" aria-hidden="true"></div>
+      <div class="bouquet bouquet-bl" data-art="bouquet" aria-hidden="true"></div>
+      <div class="bouquet bouquet-br" data-art="bouquet" aria-hidden="true"></div>
+
+      <div class="arch">
+        <p class="eyebrow">Together with our families</p>
+        <p class="lead">we joyfully invite you to celebrate<br>the wedding of</p>
+        <h1>
+          <span class="name" data-bind="bride.name">Keerthana</span>
+          <span class="parents" data-bind="bride.parents"></span>
+          <span class="amp">&amp;</span>
+          <span class="name" data-bind="groom.name">Sathish</span>
+          <span class="parents" data-bind="groom.parents"></span>
+        </h1>
+      </div>
+      <a class="scroll-cue" href="#date">Scroll to reveal the date<span aria-hidden="true">⌄</span></a>
+    </section>
+
+    <!-- Scratch to reveal -->
+    <section class="date-section" id="date">
+      <h2 class="title">Save the Date</h2>
+      <p class="subtitle" id="scratchHint">Scratch the golden card to reveal our big days</p>
+
+      <div class="scratch-card" id="scratchCard">
+        <div class="scratch-prize" id="scratchPrize" aria-hidden="true">
+          <span class="prize-label">We’re getting married</span>
+          <span class="prize-days" id="prizeDays">27 &amp; 28</span>
+          <span class="prize-month" id="prizeMonth">January 2027</span>
+          <span class="prize-sub">Reception · Wed 27th &nbsp;|&nbsp; Marriage · Thu 28th</span>
+        </div>
+        <canvas id="scratchCanvas" aria-hidden="true"></canvas>
+      </div>
+      <button class="link-btn" id="revealBtn" type="button">Can’t scratch? Tap to reveal</button>
+      <p class="sr-only" id="revealStatus" role="status"></p>
+
+      <div class="countdown-wrap" id="countdownWrap" hidden>
+        <p class="countdown-label" id="countdownLabel"></p>
+        <div class="countdown" id="countdown">
+          <div><strong data-unit="days">00</strong><span>Days</span></div>
+          <div><strong data-unit="hours">00</strong><span>Hours</span></div>
+          <div><strong data-unit="minutes">00</strong><span>Minutes</span></div>
+          <div><strong data-unit="seconds">00</strong><span>Seconds</span></div>
+        </div>
+        <button class="btn ghost" id="replayBtn" type="button">Shower petals again 🌹</button>
+      </div>
+    </section>
+
+    <!-- Events -->
+    <section class="events" id="events">
+      <h2 class="title">The Celebrations</h2>
+      <p class="subtitle">Your presence is our greatest blessing</p>
+      <div class="event-grid" id="eventGrid"></div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery" id="gallery">
+      <h2 class="title">Photo Gallery</h2>
+      <p class="subtitle">Swipe through, tap a photo to enlarge</p>
+      <div class="carousel">
+        <button class="nav prev" type="button" aria-label="Previous photo">‹</button>
+        <div class="track" id="track"></div>
+        <button class="nav next" type="button" aria-label="Next photo">›</button>
+      </div>
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <!-- Guest dress code -->
+    <section class="studio" id="dresscode">
+      <h2 class="title">Guest Dress Code</h2>
+      <p class="subtitle">Dear guests, here’s what to wear. Tell us whose guest you are and plan your outfit.</p>
+
+      <div class="sides" id="sideToggle" role="group" aria-label="Whose guest are you?">
+        <button type="button" data-side="bride" aria-pressed="true"><small>I’m a guest of</small><span data-bind="bride.name">Keerthana</span><em>Bride’s side</em></button>
+        <span class="vs" aria-hidden="true">♥</span>
+        <button type="button" data-side="groom" aria-pressed="false"><small>I’m a guest of</small><span data-bind="groom.name">Sathish</span><em>Groom’s side</em></button>
+      </div>
+
+      <div class="toggles">
+        <div class="segment" id="eventToggle" role="group" aria-label="Which celebration are you attending?">
+          <button type="button" data-event="reception" aria-pressed="true">🌙 Reception</button>
+          <button type="button" data-event="marriage" aria-pressed="false">🌅 Marriage</button>
+        </div>
+        <div class="segment" id="whoToggle" role="group" aria-label="Show outfits for">
+          <button type="button" data-who="women" aria-pressed="true">Women</button>
+          <button type="button" data-who="men" aria-pressed="false">Men</button>
+        </div>
+      </div>
+
+      <div class="studio-body">
+        <div class="stage" id="stage">
+          <p class="stage-side" id="stageSide"></p>
+          <p class="stage-theme" id="themeName"></p>
+          <p class="stage-hint">Tap an outfit you like, then pick a colour</p>
+          <div class="look-grid" id="looks" role="group" aria-label="Outfit options"></div>
+          <p class="stage-note">Style inspiration: outfit colours are digitally applied to show each shade.</p>
+        </div>
+
+        <div class="wardrobe">
+          <div class="rack">
+            <h3>Your colour <span id="colourChoice"></span></h3>
+            <div class="swatches" id="swatches"></div>
+            <p id="dressTip"></p>
+          </div>
+          <p class="my-look" id="myLook" aria-live="polite"></p>
+          <div class="studio-actions">
+            <button class="btn ghost" id="surpriseBtn" type="button">✨ Surprise me</button>
+            <a class="btn" id="shareBtn" target="_blank" rel="noopener">Share my outfit on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <footer class="closing">
+      <div class="bouquet closing-art" data-art="bouquet" aria-hidden="true"></div>
+      <h2 class="title">Dear Guest</h2>
+      <p>Your presence, blessings and love<br>will make our celebration truly complete.</p>
+      <p class="sign">Keerthana <span>&amp;</span> Sathish</p>
+    </footer>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <button class="nav prev" type="button" aria-label="Previous photo">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="nav next" type="button" aria-label="Next photo">›</button>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/petals.js"></script>
+  <script src="js/scratch.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/dresscode.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
