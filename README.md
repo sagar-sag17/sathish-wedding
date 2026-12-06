@@ -2,21 +2,19 @@
 
 A static page (HTML, CSS, JavaScript). No build step.
 
+- A closed carved-wood door with an "Open the Invitation" button; the doors swing open slowly onto a temple welcome scene with drifting golden particles (quote and invitation, no names yet)
+- "Our Families" section with the groom's and bride's names, parents and place
 - Scratch card that reveals the dates, followed by a rose petal shower and a live countdown
 - Reception (27 Jan 2027) and Marriage (28 Jan 2027) cards with map and calendar links
 - Swipeable photo gallery with full-screen viewer
-- Interactive guest dress code: guests from the bride's or groom's side browse outfit photos and pick colours
+- Guest dress code: pick Reception or Marriage and Women or Men to see outfit ideas in the colour theme
 
 ## Edit the details
 
-Everything is in [`js/config.js`](js/config.js): family names, venues, map links, photo captions and dress colours.
-Gallery photos go in [`photos/`](photos/); dress code photos are in [`photos/outfits/`](photos/outfits/) ([credits](photos/outfits/CREDITS.md)). The names are also written in `index.html` (title and sharing text).
-
-## Recolouring the dress code photos
-
-The page shows a pre-made copy of each outfit photo for each swatch (`photos/outfits/dyed/`).
-After changing a photo or colour in `js/config.js`, regenerate them. The steps are at the top of
-[`tools/recolour.py`](tools/recolour.py). Without a matching copy, the original photo is shown.
+Everything is in [`js/config.js`](js/config.js): names, parents and places (shown under the names; empty ones are hidden), the welcome quote and invitation, venues, map links, photo captions and the dress code.
+The welcome scene is `photos/temple.jpg` with its stone frame cut out as `photos/temple-frame.webp` (so the temple can zoom while the pillars stay still).
+The door is `photos/gate.jpg`, with its two leaves cut out as `photos/door-l.jpg` and `photos/door-r.jpg`; replace all three to change the door.
+Gallery photos go in [`photos/`](photos/); dress code photos are in [`photos/dress/`](photos/dress/), named `<women|men>-<colour no.>-<outfit 1-3>.jpg` (colour 01-04 for the Reception, 001-004 for the Marriage); the colour names and notes are in `js/config.js`. The names are also written in `index.html` (title and sharing text).
 
 ## Preview
 

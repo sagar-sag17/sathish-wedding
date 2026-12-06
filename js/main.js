@@ -11,6 +11,10 @@
     node.textContent = value || "";
     node.hidden = !value;
   });
+  // Hide a whole block (e.g. "Son of …") when its detail is left empty in config.js
+  document.querySelectorAll("[data-if]").forEach(node => {
+    node.hidden = !node.dataset.if.split(".").reduce((o, k) => o?.[k], cfg);
+  });
 
   const events = cfg.events.map(e => ({ ...e, from: new Date(e.start), to: new Date(e.end) }));
   const [first, last] = [events[0], events[events.length - 1]];
@@ -35,15 +39,25 @@
     const card = document.createElement("article");
     card.className = `event ${e.id}`;
     card.innerHTML = `
-      <div class="event-icon" aria-hidden="true">${icons[e.id] || icons.marriage}</div>
-      <h3></h3>
-      <p class="event-date"></p>
-      <p class="event-time"></p>
+      <p class="ev-day"></p>
+      <p class="ev-num"></p>
+      <p class="ev-month"></p>
+      <p class="ev-year"></p>
+      <span class="ev-rule" aria-hidden="true"></span>
+      <div class="ev-item">
+        <span class="ev-icon" aria-hidden="true">${icons[e.id] || icons.marriage}</span>
+        <div class="ev-text">
+          <p class="event-time"></p>
+          <h3></h3>
+        </div>
+      </div>
       <p class="event-venue"></p>
       <div class="event-actions"></div>`;
     card.querySelector("h3").textContent = e.title;
-    card.querySelector(".event-date").textContent =
-      fmt(e.from, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    card.querySelector(".ev-day").textContent = fmt(e.from, { weekday: "long" });
+    card.querySelector(".ev-num").textContent = fmt(e.from, { day: "numeric" });
+    card.querySelector(".ev-month").textContent = fmt(e.from, { month: "long" });
+    card.querySelector(".ev-year").textContent = fmt(e.from, { year: "numeric" });
     card.querySelector(".event-time").textContent = e.timeLabel;
 
     const place = [e.venue, e.address].filter(Boolean);
@@ -67,6 +81,25 @@
     link("Add to calendar", `https://calendar.google.com/calendar/render?${query}`, mapUrl ? "btn ghost" : "btn");
     return card;
   }));
+
+  // Stacking cards: each card sticks, the next slides over it, and the one underneath settles back a little
+  const stack = [...document.querySelectorAll("#eventGrid .event")];
+  stack.forEach((card, i) => card.style.setProperty("--i", i));
+  if (stack.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const settle = () => {
+      stack.forEach((card, i) => {
+        const next = stack[i + 1];
+        if (!next) return;
+        const stuck = parseFloat(getComputedStyle(card).top) || 0;
+        const t = Math.min(1, Math.max(0, 1 - (next.getBoundingClientRect().top - stuck) / card.offsetHeight));
+        card.style.transform = `scale(${1 - .05 * t})`;
+        card.style.filter = `brightness(${1 - .05 * t})`;
+      });
+    };
+    addEventListener("scroll", settle, { passive: true });
+    addEventListener("resize", settle);
+    settle();
+  }
 
   // Countdown to whichever celebration comes next
   const units = { days: 864e5, hours: 36e5, minutes: 6e4, seconds: 1e3 };

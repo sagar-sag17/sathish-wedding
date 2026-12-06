@@ -3,8 +3,16 @@
    Empty strings are simply hidden on the page.
 ------------------------------------------------------------------- */
 window.WEDDING = {
-  bride: { name: "Keerthana", parents: "" }, // e.g. "Daughter of Mr. ___ & Mrs. ___"
-  groom: { name: "Sathish", parents: "" },   // e.g. "Son of Mr. ___ & Mrs. ___"
+  // Family details appear under the names in the "Our Families" section. Leave "" to hide a line.
+  groom: { name: "Sathish", parents: "", place: "" },   // parents e.g. "Mr. ___ & Mrs. ___", place e.g. "Erode"
+  bride: { name: "Keerthana", parents: "", place: "" }, // shown after "Son of" / "Daughter of"
+
+  // Words shown on the welcome scene that appears when the door opens (no names yet).
+  welcome: {
+    blessing: "With the grace of the Almighty",
+    quote: "Two lamps, one flame: a promise made beneath the blessings of those we love.",
+    invite: "With joy in our hearts, we invite you to bless the beginning of our new journey together."
+  },
 
   // Times are Indian Standard Time (+05:30), so countdowns are right for guests anywhere.
   events: [
@@ -39,98 +47,58 @@ window.WEDDING = {
     { src: "photos/5.jpg", caption: "Together, always" }
   ],
 
-  // Dress code for GUESTS. Colours are suggestions: change names / hex values freely.
+  // Dress code for GUESTS.
+  // Each celebration has a Women and a Men rack. A rack has a "tip", four "colours" and three outfits per colour
+  // (photos/dress/<who>-<colour no.>-<outfit no.>.jpg: 01-04 for the Reception, 001-004 for the Marriage).
+  // "swatch" is an optional small fabric photo shown instead of a flat colour.
+  // "sides": what each side's guests are told, and which rack ("women" / "men") opens when that side is picked.
   dressCode: {
-    // "looks" are the outfit photos guests can choose from: [name, photo path].
-    // After changing a photo or a colour, run tools/recolour.py so the photos match the swatches.
-    bride: {
-      label: "Bride’s side",
-      reception: {
-        theme: "Pastel Evening",
-        women: {
-          looks: [
-            ["Gown", "photos/outfits/gown-champagne.jpg"],
-            ["Lehenga", "photos/outfits/lehenga-blush.jpg"],
-            ["Saree", "photos/outfits/saree-pastel.jpg"]
-          ],
-          colours: [["Blush Pink", "#e8a0ac"], ["Lavender", "#b29ccf"], ["Powder Blue", "#9dbbd8"], ["Sage", "#a5bb98"], ["Peach", "#f0b291"]],
-          tip: "Gowns, lehengas or designer sarees in soft pastels."
-        },
-        men: {
-          looks: [
-            ["Suit / Blazer", "photos/outfits/suit-grey.jpg"],
-            ["Shirt & Trousers", "photos/outfits/shirt-blue.jpg"],
-            ["Kurta", "photos/outfits/kurta-lavender.jpg"]
-          ],
-          colours: [["Dove Grey", "#8f929c"], ["Mauve", "#8e6477"], ["Steel Blue", "#51708f"], ["Olive", "#6d7456"], ["Beige", "#bfa482"]],
-          tip: "Suits, shirts or kurtas in muted tones."
-        }
+    sides: {
+      bride: { label: "Bride’s side", who: "women", note: "Four colours chosen to complement the bride’s traditional red Koora saree." },
+      groom: { label: "Groom’s side", who: "men", note: "Four colours chosen to complement the groom’s off-white pattu veshti & shirt." }
+    },
+    reception: {
+      women: {
+        tip: "Silk sarees, anarkalis or lehengas.",
+        outfits: ["Silk Saree", "Anarkali Set", "Lehenga"],
+        colours: [
+          { name: "Forest Green", hex: "#1a5a38", swatch: "photos/swatches/bride-3.jpg", id: "01", note: "Regal & Classic | A magnificent jewel-tone contrast that pairs beautifully with the traditional red and gold." },
+          { name: "Pastel Peach", hex: "#f3a58a", swatch: "photos/swatches/bride-4.jpg", id: "02", note: "Soft & Modern | A gentle, romantic shade that keeps the bridal party looking fresh, elegant and perfectly cohesive." },
+          { name: "Mustard Yellow", hex: "#e0a820", swatch: "photos/swatches/bride-2.jpg", id: "03", note: "Warm & Auspicious | A festive classic that brings traditional warmth, energy and joy to the wedding party." },
+          { name: "Off-White & Gold", hex: "#efe5cd", swatch: "photos/swatches/bride-1.jpg", id: "04", note: "Graceful & Traditional | Rich cream or ivory with gold zari that lets the bride’s red saree be the ultimate star of the day." }
+        ]
       },
-      marriage: {
-        theme: "Silk & Tradition",
-        women: {
-          looks: [
-            ["Saree", "photos/outfits/saree-pink.jpg"],
-            ["Salwar Suit", "photos/outfits/salwar-red.jpg"],
-            ["Lehenga", "photos/outfits/lehenga-festive.jpg"]
-          ],
-          colours: [["Rani Pink", "#c2185b"], ["Mango Yellow", "#e9a416"], ["Parrot Green", "#4f9a3c"], ["Coral", "#e0614f"], ["Purple", "#7b3f8c"]],
-          tip: "Silk sarees, salwar suits or lehengas in bright, festive colours."
-        },
-        men: {
-          looks: [
-            ["Veshti & Shirt", "photos/outfits/veshti-ivory.jpg"],
-            ["Kurta", "photos/outfits/kurta-white.jpg"],
-            ["Shirt & Trousers", "photos/outfits/shirt-ivory.jpg"]
-          ],
-          colours: [["Ivory", "#f3ead2"], ["Rose", "#d98293"], ["Gold", "#d3a53f"], ["Leaf Green", "#7c9d58"], ["Sky", "#8fb8d6"]],
-          tip: "Veshti with a shirt, a kurta, or smart formals."
-        }
+      men: {
+        tip: "A shirt with a veshti or cream trousers, or a kurta.",
+        outfits: ["Shirt & Veshti", "Shirt & Trousers", "Kurta Set"],
+        colours: [
+          { name: "Deep Maroon", hex: "#8a1424", swatch: "photos/swatches/groom-4.jpg", id: "01", note: "Classic & Regal | A time-honoured wedding colour that creates a striking, celebratory contrast." },
+          { name: "Golden Yellow", hex: "#e0a21f", swatch: "photos/swatches/groom-3.jpg", id: "02", note: "Bright & Traditional | Matches the golden zari borders of the groom’s attire, perfect for daytime." },
+          { name: "Royal Blue", hex: "#1f2f6e", swatch: "photos/swatches/groom-2.jpg", id: "03", note: "Bold & Majestic | A regal, high-contrast hue that adds vibrant celebratory energy." },
+          { name: "Forest Green", hex: "#17623a", swatch: "photos/swatches/groom-1.jpg", id: "04", note: "Rich & Auspicious | A deep, festive hue that pairs naturally with off-white and gold zari." }
+        ]
       }
     },
-    groom: {
-      label: "Groom’s side",
-      reception: {
-        theme: "Royal Evening",
-        women: {
-          looks: [
-            ["Gown", "photos/outfits/gown-blue.jpg"],
-            ["Lehenga", "photos/outfits/lehenga-emerald.jpg"],
-            ["Saree", "photos/outfits/saree-purple.jpg"]
-          ],
-          colours: [["Wine", "#7d2240"], ["Emerald", "#14705c"], ["Royal Blue", "#2c4a9a"], ["Plum", "#5e2d6b"], ["Teal", "#17747f"]],
-          tip: "Gowns, lehengas or sarees in rich jewel tones."
-        },
-        men: {
-          looks: [
-            ["Suit / Blazer", "photos/outfits/suit-navy.jpg"],
-            ["Shirt & Trousers", "photos/outfits/shirt-purple.jpg"],
-            ["Kurta", "photos/outfits/kurta-blue.jpg"]
-          ],
-          colours: [["Navy", "#1f2d52"], ["Charcoal", "#383a42"], ["Wine", "#5f1c30"], ["Bottle Green", "#17463a"], ["Black", "#1b1a1d"]],
-          tip: "Dark suits, shirts or kurtas in deep shades."
-        }
+    marriage: {
+      women: {
+        tip: "Lehengas, silk sarees or embroidered gowns.",
+        outfits: ["Lehenga", "Silk Saree", "Gown"],
+        colours: [
+          { name: "Champagne Gold", hex: "#c9a977", swatch: "photos/swatches/women-marriage-1.jpg", id: "001", note: "Elegant & Radiant | A soft metallic gold that glows in the morning light and flatters every complexion." },
+          { name: "Wine Maroon", hex: "#6d1a2e", swatch: "photos/swatches/women-marriage-2.jpg", id: "002", note: "Rich & Royal | A deep, timeless wedding shade that looks stunning with gold zari." },
+          { name: "Lavender", hex: "#b79fd0", swatch: "photos/swatches/women-marriage-3.jpg", id: "003", note: "Soft & Dreamy | A gentle pastel that feels fresh, graceful and festive." },
+          { name: "Coral", hex: "#e8664f", swatch: "photos/swatches/women-marriage-4.jpg", id: "004", note: "Warm & Joyful | A glowing, sunrise-inspired shade that brings happy energy to the celebration." }
+        ]
       },
-      marriage: {
-        theme: "Temple Gold",
-        women: {
-          looks: [
-            ["Saree", "photos/outfits/saree-green.jpg"],
-            ["Salwar / Anarkali", "photos/outfits/salwar-green.jpg"],
-            ["Lehenga", "photos/outfits/lehenga-navy.jpg"]
-          ],
-          colours: [["Maroon", "#8c1c2b"], ["Temple Green", "#1e6b45"], ["Peacock Blue", "#14618a"], ["Mustard", "#c98a12"], ["Magenta", "#a31e6e"]],
-          tip: "Silk sarees, salwar suits or lehengas in deep temple colours."
-        },
-        men: {
-          looks: [
-            ["Veshti & Shirt", "photos/outfits/veshti-white.jpg"],
-            ["Kurta", "photos/outfits/kurta-peacock.jpg"],
-            ["Shirt & Trousers", "photos/outfits/shirt-purple.jpg"]
-          ],
-          colours: [["Cream", "#f1e6c8"], ["Maroon", "#842332"], ["Peacock Blue", "#1d6a8e"], ["Mustard", "#cf9a2c"], ["White", "#fbfaf6"]],
-          tip: "Veshti with a silk shirt, a kurta, or smart formals."
-        }
+      men: {
+        tip: "A blazer, a smart shirt and trousers, or a kurta set.",
+        outfits: ["Blazer & Trousers", "Shirt & Trousers", "Kurta Set"],
+        colours: [
+          { name: "Sage Green", hex: "#9db39a", swatch: "photos/swatches/men-marriage-1.jpg", id: "001", note: "Calm & Fresh | A soft, earthy green that looks sharp and relaxed in the morning." },
+          { name: "Cream", hex: "#f2e9d8", swatch: "photos/swatches/men-marriage-2.jpg", id: "002", note: "Classic & Clean | A timeless neutral that suits the traditional ceremony." },
+          { name: "Dusty Peach", hex: "#efb4a6", swatch: "photos/swatches/men-marriage-3.jpg", id: "003", note: "Soft & Modern | A warm, gentle tone that stands out without being loud." },
+          { name: "Bottle Green", hex: "#1b5444", swatch: "photos/swatches/men-marriage-4.jpg", id: "004", note: "Deep & Distinguished | A rich jewel tone that pairs well with cream and gold." }
+        ]
       }
     }
   }

@@ -1,0 +1,165 @@
+/* Door, welcome scene and "Our Families": the traditional temple look. */
+
+html.locked, html.locked body { overflow: hidden; }
+:root {
+  --cream: #f8e9cb;
+  --maroon: #5a1f1a;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+/* ---------- Shared ornaments ---------- */
+.rule { position: relative; display: block; width: 130px; height: 14px; margin: 14px auto; }
+.rule::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold) 28%, var(--gold) 72%, transparent); }
+.rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; background: var(--gold); transform: translate(-50%, -50%) rotate(45deg); box-shadow: 0 0 0 4px var(--bg, #fbf1dc); }
+.rule.sm { width: 92px; }
+
+/* ======================================================================
+   1. THE DOOR: the carved wooden door photo, with its two leaves cut out so they can swing open.
+   --sw is the width of the photo as shown. It is sized so the whole door fits the screen; on a phone the
+   photo is wider than the screen, so only the door shows (the rest is cropped away).
+   ====================================================================== */
+.gate {
+  --sw: min(372vw, 233vh); --sw: min(372vw, 233svh);
+  --dw: calc(var(--sw) * .2409);                 /* door width */
+  --u: calc(var(--dw) / 66);
+  --cu: min(var(--u), calc(100vh / 116)); --cu: min(var(--u), calc(100svh / 116));
+  position: fixed; inset: 0; z-index: 100; height: 100vh; height: 100svh; overflow: hidden; background: #1c0c06;
+}
+
+/* Soft dark backdrop of the same photo, for any space the photo does not fill */
+.gate-wall { position: absolute; inset: -6%; background: url("../photos/gate.jpg") center / cover no-repeat; filter: blur(16px) brightness(.45) saturate(1.1); }
+
+/* The photo box: percentages inside it follow the photo, so the doors always sit exactly on the door */
+.gate-stage { position: absolute; left: 50%; top: 50%; width: var(--sw); aspect-ratio: 2507 / 1183; transform: translate(-50%, -52%); }
+.gate-photo {
+  position: absolute; inset: 0; background: url("../photos/gate.jpg") center / 100% 100% no-repeat;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(180deg, transparent, #000 6%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent) intersect, linear-gradient(180deg, transparent, #000 6%, #000 88%, transparent) intersect;
+  mask-composite: intersect;
+}
+
+/* The door opening, exactly over the door in the photo (x 948-1552, y 106-1124 of 2507 x 1183) */
+.doorway, .gate-content { position: absolute; left: 37.82%; width: 24.09%; top: 8.96%; height: 86.05%; }
+.doorway { z-index: 1; box-shadow: 0 0 0 1px rgb(30 10 3 / .6); }
+
+/* What you see through the doors: the temple scene that follows */
+.g-glow { position: absolute; inset: 0; overflow: hidden; background: #f3d9a4 url("../photos/temple.jpg") 50% 12% / auto 135% no-repeat; box-shadow: inset 0 0 calc(5 * var(--u)) rgb(40 15 5 / .55); }
+
+.doors { position: absolute; inset: 0; z-index: 2; perspective: 1500px; perspective-origin: 50% 40%; }
+.door { position: absolute; top: 0; bottom: 0; background: #7a3c20 no-repeat 0 0 / 100% 100%; }
+.door-l { left: 0; width: 50.3%; transform-origin: 0 50%; background-image: url("../photos/door-l.jpg"); }
+.door-r { right: 0; width: 49.7%; transform-origin: 100% 50%; background-image: url("../photos/door-r.jpg"); }
+.opening .door-l { box-shadow: inset -3px 0 8px rgb(0 0 0 / .5); }
+.opening .door-r { box-shadow: inset 3px 0 8px rgb(0 0 0 / .5); }
+.door::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(20 6 0 / 0), rgb(20 6 0 / .6)); opacity: 0; pointer-events: none; }
+.door-r::after { transform: scaleX(-1); }
+
+.gate-content {
+  z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: calc(3 * var(--cu));
+  text-align: center; color: var(--cream); text-shadow: 0 2px 12px rgb(0 0 0 / .85), 0 0 3px rgb(0 0 0 / .6);
+}
+.gate-content::before { content: ""; position: absolute; inset: 8% -4%; z-index: -1; background: radial-gradient(ellipse 62% 50% at 50% 50%, rgb(28 9 3 / .72), transparent 78%); }
+.with { font: 600 max(.55rem, calc(2.1 * var(--cu))) var(--sans); letter-spacing: .26em; text-transform: uppercase; opacity: .95; }
+.gate-content .rule { --bg: transparent; width: calc(26 * var(--cu)); margin: calc(3.4 * var(--cu)) auto calc(4 * var(--cu)); }
+.gate-content .rule::before { background: linear-gradient(90deg, transparent, #f0c978 28%, #f0c978 72%, transparent); }
+.gate-content .rule::after { background: #f0c978; box-shadow: none; }
+.invited { font: 600 max(1.7rem, calc(8.4 * var(--cu)))/1.05 var(--serif); letter-spacing: .01em; }
+.celebrate { margin-top: calc(2.4 * var(--cu)); font: italic 600 max(.95rem, calc(4 * var(--cu)))/1.2 var(--serif); }
+.open-btn {
+  margin-top: calc(8 * var(--cu)); padding: calc(3.4 * var(--cu)) calc(6 * var(--cu)); border-radius: 99px; min-height: 44px; white-space: nowrap;
+  background: linear-gradient(180deg, #fdf6e6, #ead9b4); color: var(--maroon); text-shadow: none;
+  font: 600 max(.55rem, calc(2.45 * var(--cu))) var(--sans); letter-spacing: .16em; text-transform: uppercase;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .7) inset, 0 8px 22px rgb(0 0 0 / .55), 0 0 26px rgb(255 200 110 / .35);
+  animation: beckon 2.6s ease-in-out infinite; transition: transform .2s;
+}
+.open-btn:hover { transform: translateY(-2px); }
+.open-btn:focus-visible { outline: 3px solid #fff1cf; outline-offset: 4px; }
+@keyframes beckon { 50% { box-shadow: 0 0 0 1px rgb(255 255 255 / .7) inset, 0 8px 22px rgb(0 0 0 / .55), 0 0 44px rgb(255 205 120 / .8); } }
+
+/* The opening: words fade, the doors swing slowly, then the whole doorway dissolves into the scene */
+.opening .gate-content { animation: fadeout .7s ease forwards; pointer-events: none; }
+.opening .door-l { animation: swing-l 3.2s .4s cubic-bezier(.45, .05, .3, 1) forwards; }
+.opening .door-r { animation: swing-r 3.2s .4s cubic-bezier(.45, .05, .3, 1) forwards; }
+.opening .door::after { animation: shade 3.2s .4s ease-in forwards; }
+.opening { animation: fadeout 1.2s 2.9s ease forwards; }
+@keyframes swing-l { to { transform: rotateY(104deg); } }
+@keyframes swing-r { to { transform: rotateY(-104deg); } }
+@keyframes shade { to { opacity: 1; } }
+@keyframes fadeout { to { opacity: 0; } }
+
+/* ======================================================================
+   2. WELCOME SCENE: the temple photo. The stone frame is a separate layer, so only the temple zooms.
+   ====================================================================== */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; padding: 0; overflow: hidden; isolation: isolate; background: #1b0b05; }
+.photo-stage { position: absolute; inset: 0; }
+.photo-stage img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 22%; user-select: none; -webkit-user-drag: none; }
+.photo { transform-origin: 50% 76%; transition: transform 9s cubic-bezier(.22, .6, .3, 1) 3s; }
+.is-open .photo { transform: scale(1.045); }
+.motes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 3s ease 3.2s; }
+.is-open .motes { opacity: 1; }
+.scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(22 9 4 / 0) 48%, rgb(22 9 4 / .5) 62%, rgb(22 9 4 / .88) 74%, rgb(22 9 4 / .96) 100%); }
+@media (min-aspect-ratio: 1/1) {
+  .scrim { background: linear-gradient(180deg, rgb(22 9 4 / 0) 56%, rgb(22 9 4 / .55) 70%, rgb(22 9 4 / .9) 82%, rgb(22 9 4 / .96) 100%); }
+}
+
+.welcome {
+  position: absolute; left: 50%; bottom: clamp(56px, 9svh, 90px); transform: translateX(-50%); z-index: 3;
+  width: min(100%, calc(100vw - 44px), 520px); text-align: center; text-shadow: 0 1px 10px rgb(0 0 0 / .6);
+}
+.hero .eyebrow { margin-bottom: clamp(8px, 1.6svh, 14px); color: #f0c978; }
+.quote { font: italic 500 clamp(1.25rem, min(5.8vw, 3.4svh), 1.95rem)/1.28 var(--serif); color: #fff1d6; text-wrap: balance; }
+.hero .rule { --bg: transparent; width: 150px; margin: clamp(8px, 1.8svh, 16px) auto; }
+.invite { max-width: 27em; margin: 0 auto; font: 500 clamp(1rem, min(4.2vw, 2.5svh), 1.25rem)/1.45 var(--serif); color: #f3e0c4; text-wrap: balance; }
+.scroll-cue {
+  position: absolute; bottom: 10px; left: 50%; z-index: 9; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center;
+  font: 600 .64rem var(--sans); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: #fff8e6; text-shadow: 0 1px 8px rgb(0 0 0 / .8);
+}
+.scroll-cue span { font-size: 1.5rem; line-height: 1; animation: bob 1.6s ease-in-out infinite; }
+.reveal { opacity: 0; }
+.is-open .reveal { animation: rise 1.5s var(--d, 0s) both; }
+.scroll-cue.reveal { transform: translateX(-50%); }
+.is-open .scroll-cue.reveal { animation-name: appear; }
+
+/* ======================================================================
+   3. OUR FAMILIES (groom and bride)
+   ====================================================================== */
+.families {
+  --art: max(100%, 1000px);           /* width of the painted scene; wider than a phone so only the open sky shows there */
+  position: relative; padding: 0; overflow: hidden; background: #fbe7bd;
+}
+@media (min-width: 640px) and (max-width: 999px) { .families { --art: max(1000px, 225%); } }
+/* The scene is cut in three so the thin middle band can stretch to fit the text without distorting the rest */
+.fam-art { position: absolute; top: 0; bottom: 0; left: 50%; width: var(--art); transform: translateX(-50%); display: flex; flex-direction: column; pointer-events: none; }
+.fam-art i { display: block; background-position: center; background-size: 100% 100%; background-repeat: no-repeat; }
+.fam-top { flex: none; aspect-ratio: 2000 / 492; background-image: url("../photos/families-top.jpg"); margin-bottom: -1px; position: relative; z-index: 1; }
+.fam-mid { flex: 1 1 auto; min-height: 0; background-image: url("../photos/families-mid.jpg"); }
+.fam-bot { flex: none; aspect-ratio: 2000 / 666; background-image: url("../photos/families-bot.jpg"); margin-top: -1px; position: relative; z-index: 1; }
+.families-body {
+  position: relative; z-index: 2; margin: 0 auto;
+  width: min(100%, calc(var(--art) * .42)); box-sizing: border-box;
+  padding: calc(var(--art) * .15) 18px calc(var(--art) * .21);
+  font-size: clamp(16px, 1.2vw, 26px);
+}
+.families .eyebrow { margin-bottom: .4em; font-size: .72em; }
+.families .title { font-family: var(--serif); font-weight: 600; font-size: 2.7em; line-height: 1.1; color: #4b241a; letter-spacing: .01em; }
+.families .subtitle { margin: 0 auto; max-width: 24em; font: italic 500 1.2em/1.4 var(--serif); color: #5e3022; text-wrap: balance; }
+.couple { display: grid; gap: .9em; margin-top: 1.6em; }
+.person .role { font: 600 .62em var(--sans); letter-spacing: .32em; text-transform: uppercase; color: #9a6a1c; }
+.person .name { margin-top: .15em; font-family: var(--names); font-weight: 400; font-size: 3.4em; line-height: 1.22; color: var(--wine); }
+.kin { margin-top: .2em; }
+.kin-label { font: italic 500 1.1em var(--serif); color: #8a6a3a; }
+.kin-names { font: 600 1.25em/1.3 var(--serif); color: #4b241a; }
+.kin-place { font: 500 .85em var(--serif); letter-spacing: .08em; color: #7a5a3a; }
+.and { font: 400 2.4em/1 var(--names); color: var(--gold); }
+
+@media (min-width: 1000px) {
+  .couple { grid-template-columns: 1fr auto 1fr; align-items: start; gap: .3em; margin-top: 1.2em; }
+  .and { align-self: center; padding: 0 .3em; margin-top: .9em; }
+  .person .name { font-size: 3em; }
+  .families .title { font-size: 2.4em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; }
+}

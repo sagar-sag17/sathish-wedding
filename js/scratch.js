@@ -34,7 +34,7 @@ window.Scratch = (() => {
       ctx.fillStyle = "#5d3a0c";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.font = `600 ${Math.min(32, w / 11)}px Figtree, system-ui, sans-serif`;
+      ctx.font = `600 ${Math.min(38, w / 9.5)}px "Cormorant Garamond", Georgia, serif`;
       ctx.fillText("Scratch here", w / 2, h / 2 - 12);
       ctx.font = "500 11px Montserrat, sans-serif";
       ctx.fillText("✦  USE YOUR FINGER OR MOUSE  ✦", w / 2, h / 2 + 30);
@@ -104,7 +104,7 @@ window.Scratch = (() => {
 
     paint();
     if (document.fonts) {
-      document.fonts.load("600 30px Figtree").then(() => { if (!touched && !done) paint(); }).catch(() => {});
+      document.fonts.load('600 30px "Cormorant Garamond"').then(() => { if (!touched && !done) paint(); }).catch(() => {});
     }
     return { reveal };
   }

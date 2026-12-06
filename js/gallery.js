@@ -19,10 +19,10 @@ window.Gallery = (() => {
     if (!photos.length) { section.hidden = true; return; }
 
     const track = document.getElementById("track");
-    const dots = document.getElementById("dots");
     const box = document.getElementById("lightbox");
     let active = 0, open = 0;
 
+    // The frame stays put; the photos slide inside it.
     const slides = photos.map((photo, i) => {
       const slide = document.createElement("button");
       slide.type = "button";
@@ -31,45 +31,29 @@ window.Gallery = (() => {
       const img = new Image();
       img.alt = photo.caption;
       img.draggable = false;
+      img.loading = i < 2 ? "eager" : "lazy";
       img.onerror = () => { img.onerror = null; img.src = placeholder(i); };
       img.src = photo.src;
-      const caption = document.createElement("span");
-      caption.textContent = photo.caption ? `“${photo.caption}”` : "";
-      slide.append(img, caption);
-      slide.addEventListener("click", () => (i === active ? show(i) : go(i)));
+      slide.append(img);
+      slide.addEventListener("click", () => show(i));
       track.append(slide);
-
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.setAttribute("aria-label", `Go to photo ${i + 1}`);
-      dot.addEventListener("click", () => go(i));
-      dots.append(dot);
       return slide;
     });
 
     const wrap = i => (i + photos.length) % photos.length;
 
-    function mark(i) {
-      active = i;
-      slides.forEach((s, n) => s.classList.toggle("active", n === i));
-      [...dots.children].forEach((d, n) => d.setAttribute("aria-current", n === i));
-    }
+    function mark(i) { active = i; }
 
     function go(i, smooth = true) {
-      const s = slides[wrap(i)];
-      track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: smooth ? "smooth" : "auto" });
-      mark(wrap(i));
+      i = wrap(i);
+      track.scrollTo({ left: i * track.clientWidth, behavior: smooth ? "smooth" : "auto" });
+      mark(i);
     }
 
-    // Keep dots in step with finger swipes.
-    let timer;
+    // Remember which photo is showing after a finger swipe.
     track.addEventListener("scroll", () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        const centre = track.scrollLeft + track.clientWidth / 2;
-        const dist = s => Math.abs(s.offsetLeft + s.offsetWidth / 2 - centre);
-        mark(slides.reduce((best, s, i) => (dist(s) < dist(slides[best]) ? i : best), 0));
-      }, 90);
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== active && i >= 0 && i < photos.length) mark(i);
     }, { passive: true });
 
     section.querySelector(".prev").addEventListener("click", () => go(active - 1));
@@ -102,8 +86,7 @@ window.Gallery = (() => {
       startX = null;
     });
 
-    // On wide screens start on the second photo, so there is a neighbour on both sides.
-    requestAnimationFrame(() => go(window.innerWidth >= 820 && photos.length > 2 ? 1 : 0, false));
+    mark(0);
   }
 
   return { init };

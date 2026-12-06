@@ -1,44 +1,100 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="locked">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Keerthana &amp; Sathish · Wedding Invitation</title>
+  <title>Sathish &amp; Keerthana · Wedding Invitation</title>
   <meta name="description" content="You are warmly invited to the reception and marriage of Keerthana and Sathish.">
-  <meta property="og:title" content="Keerthana &amp; Sathish · Wedding Invitation">
-  <meta property="og:description" content="You are warmly invited. Open to scratch and reveal the date!">
+  <meta property="og:title" content="Sathish &amp; Keerthana · Wedding Invitation">
+  <meta property="og:description" content="You are warmly invited. Open the door to begin.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#7a1f35">
+  <meta name="theme-color" content="#4a1d0e">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>🌹</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Mea+Culpa&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Mea+Culpa&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/temple.css">
+  <noscript><style>.gate { display: none; } html.locked, html.locked body { overflow: auto; }</style></noscript>
 </head>
 <body>
   <canvas id="petals" aria-hidden="true"></canvas>
 
-  <main>
-    <!-- Hero -->
-    <section class="hero" id="home">
-      <div class="thoranam" data-art="thoranam" aria-hidden="true"></div>
-      <div class="bouquet bouquet-tl" data-art="bouquet" aria-hidden="true"></div>
-      <div class="bouquet bouquet-tr" data-art="bouquet" aria-hidden="true"></div>
-      <div class="bouquet bouquet-bl" data-art="bouquet" aria-hidden="true"></div>
-      <div class="bouquet bouquet-br" data-art="bouquet" aria-hidden="true"></div>
+  <!-- The closed door -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Wedding invitation. Open the door to begin.">
+    <div class="gate-wall" aria-hidden="true"></div>
 
-      <div class="arch">
-        <p class="eyebrow">Together with our families</p>
-        <p class="lead">we joyfully invite you to celebrate<br>the wedding of</p>
-        <h1>
-          <span class="name" data-bind="groom.name">Sathish</span>
-          <span class="parents" data-bind="groom.parents"></span>
-          <span class="amp">&amp;</span>
-          <span class="name" data-bind="bride.name">Keerthana</span>
-          <span class="parents" data-bind="bride.parents"></span>
-        </h1>
+    <div class="gate-stage">
+      <div class="gate-photo" aria-hidden="true"></div>
+      <div class="doorway" aria-hidden="true">
+        <div class="g-glow"></div>
+        <div class="doors">
+          <div class="door door-l"></div>
+          <div class="door door-r"></div>
+        </div>
       </div>
-      <a class="scroll-cue" href="#date">Scroll to reveal the date<span aria-hidden="true">⌄</span></a>
+      <div class="gate-content">
+        <p class="with">With all our hearts</p>
+        <span class="rule" aria-hidden="true"></span>
+        <h2 class="invited">You are invited</h2>
+        <p class="celebrate">to celebrate with us</p>
+        <button class="open-btn" id="openBtn" type="button">Open the Invitation</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Welcome scene: appears when the door opens. No names yet. -->
+    <section class="hero" id="home">
+      <div class="photo-stage">
+        <img class="photo" src="photos/temple-bg.jpg" alt="A sunlit temple seen through carved stone pillars" width="2200" height="1525">
+        <img class="frame" src="photos/temple-frame.webp" alt="" aria-hidden="true" width="2200" height="1525">
+        <canvas class="motes" id="motes" aria-hidden="true"></canvas>
+        <div class="scrim" aria-hidden="true"></div>
+        <div class="welcome">
+          <p class="eyebrow reveal" style="--d:3.3s" data-bind="welcome.blessing"></p>
+          <blockquote class="quote reveal" style="--d:3.8s" data-bind="welcome.quote"></blockquote>
+          <span class="rule reveal" style="--d:4.3s" aria-hidden="true"></span>
+          <p class="invite reveal" style="--d:4.7s" data-bind="welcome.invite"></p>
+        </div>
+      </div>
+      <a class="scroll-cue reveal" style="--d:5.4s" href="#families">Scroll down<span aria-hidden="true">⌄</span></a>
+    </section>
+
+    <!-- Our families: the couple's names and details -->
+    <section class="families" id="families">
+      <div class="fam-art" aria-hidden="true"><i class="fam-top"></i><i class="fam-mid"></i><i class="fam-bot"></i></div>
+
+      <div class="families-body">
+        <p class="eyebrow">With the blessings of</p>
+        <h2 class="title">Our Families</h2>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="subtitle">With the grace of the Almighty, we joyfully announce the wedding</p>
+
+        <div class="couple">
+          <div class="person">
+            <p class="role">The Groom</p>
+            <p class="name" data-bind="groom.name">Sathish</p>
+            <span class="rule sm" aria-hidden="true"></span>
+            <div class="kin" data-if="groom.parents">
+              <p class="kin-label">Son of</p>
+              <p class="kin-names" data-bind="groom.parents"></p>
+              <p class="kin-place" data-bind="groom.place"></p>
+            </div>
+          </div>
+          <div class="and" aria-hidden="true">&amp;</div>
+          <div class="person">
+            <p class="role">The Bride</p>
+            <p class="name" data-bind="bride.name">Keerthana</p>
+            <span class="rule sm" aria-hidden="true"></span>
+            <div class="kin" data-if="bride.parents">
+              <p class="kin-label">Daughter of</p>
+              <p class="kin-names" data-bind="bride.parents"></p>
+              <p class="kin-place" data-bind="bride.place"></p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Scratch to reveal -->
@@ -79,20 +135,22 @@
 
     <!-- Gallery -->
     <section class="gallery" id="gallery">
-      <h2 class="title">Photo Gallery</h2>
-      <p class="subtitle">Swipe through, tap a photo to enlarge</p>
-      <div class="carousel">
-        <button class="nav prev" type="button" aria-label="Previous photo">‹</button>
-        <div class="track" id="track"></div>
-        <button class="nav next" type="button" aria-label="Next photo">›</button>
+      <h2 class="title">Our Memories</h2>
+      <p class="subtitle">A collection of cherished moments, captured with love</p>
+      <div class="frame-card">
+        <div class="photo-view"><div class="track" id="track"></div></div>
+        <div class="frame-nav">
+          <button class="nav prev" type="button" aria-label="Previous photo">‹</button>
+          <span class="swipe-hint">Swipe for more</span>
+          <button class="nav next" type="button" aria-label="Next photo">›</button>
+        </div>
       </div>
-      <div class="dots" id="dots"></div>
     </section>
 
     <!-- Guest dress code -->
     <section class="studio" id="dresscode">
       <h2 class="title">Guest Dress Code</h2>
-      <p class="subtitle">Dear guests, here’s what to wear. Tell us whose guest you are and plan your outfit.</p>
+      <p class="subtitle">Dear guests, here’s what to wear. Tell us whose guest you are, pick the celebration, then choose a colour to see the outfits.</p>
 
       <div class="sides" id="sideToggle" role="group" aria-label="Whose guest are you?">
         <button type="button" data-side="bride" aria-pressed="true"><small>I’m a guest of</small><span data-bind="bride.name">Keerthana</span><em>Bride’s side</em></button>
@@ -111,27 +169,20 @@
         </div>
       </div>
 
-      <div class="studio-body">
-        <div class="stage" id="stage">
-          <p class="stage-side" id="stageSide"></p>
-          <p class="stage-theme" id="themeName"></p>
-          <p class="stage-hint">Tap an outfit you like, then pick a colour</p>
-          <div class="look-grid" id="looks" role="group" aria-label="Outfit options"></div>
-          <p class="stage-note">Style inspiration: outfit colours are digitally applied to show each shade.</p>
-        </div>
+      <p class="side-note" id="sideNote"></p>
+      <p class="dress-tip" id="dressTip" aria-live="polite"></p>
+      <div class="look-row" id="looks" role="group" aria-label="Outfit ideas"></div>
 
-        <div class="wardrobe">
-          <div class="rack">
-            <h3>Your colour <span id="colourChoice"></span></h3>
-            <div class="swatches" id="swatches"></div>
-            <p id="dressTip"></p>
-          </div>
-          <p class="my-look" id="myLook" aria-live="polite"></p>
-          <div class="studio-actions">
-            <button class="btn ghost" id="surpriseBtn" type="button">✨ Surprise me</button>
-            <a class="btn" id="shareBtn" target="_blank" rel="noopener">Share my outfit on WhatsApp</a>
-          </div>
+      <div class="colour-bar">
+        <h3>Your colour <span id="colourChoice"></span></h3>
+        <div class="swatches" id="swatches" role="group" aria-label="Choose a colour"></div>
+        <p class="colour-note" id="colourNote" aria-live="polite"></p>
+        <p class="my-look" id="myLook" aria-live="polite"></p>
+        <div class="studio-actions">
+          <button class="btn ghost" id="surpriseBtn" type="button">✨ Surprise me</button>
+          <a class="btn" id="shareBtn" target="_blank" rel="noopener">Share my outfit on WhatsApp</a>
         </div>
+        <p class="stage-note">Style inspiration only: wear what makes you feel celebrated.</p>
       </div>
     </section>
 
@@ -155,6 +206,8 @@
   <script src="js/art.js"></script>
   <script src="js/petals.js"></script>
   <script src="js/scratch.js"></script>
+  <script src="js/gate.js"></script>
+  <script src="js/motes.js"></script>
   <script src="js/gallery.js"></script>
   <script src="js/dresscode.js"></script>
   <script src="js/main.js"></script>
