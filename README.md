@@ -14,7 +14,7 @@ A static page (HTML, CSS, JavaScript). No build step.
 Everything is in [`js/config.js`](js/config.js): names, parents and places (shown under the names; empty ones are hidden), the welcome quote and invitation, venues, map links, photo captions and the dress code.
 The welcome scene is `photos/temple.jpg` with its stone frame cut out as `photos/temple-frame.webp` (so the temple can zoom while the pillars stay still).
 The door is `photos/gate.jpg`, with its two leaves cut out as `photos/door-l.jpg` and `photos/door-r.jpg`; replace all three to change the door.
-Gallery photos go in [`photos/`](photos/); dress code photos are in [`photos/dress/`](photos/dress/), named `<women|men>-<colour no.>-<outfit 1-3>.jpg` (colour 01-04 for the Reception, 001-004 for the Marriage); the colour names and notes are in `js/config.js`. The names are also written in `index.html` (title and sharing text).
+Gallery photos go in [`photos/`](photos/); dress code photos are in [`photos/dress/`](photos/dress/), named `<reception|marriage>-<women|men>-<colour 1-4>.jpg` (one picture with all three outfits), with matching fabric circles in [`photos/swatches/`](photos/swatches/); the colour names, outfit names and notes are in `js/config.js`. The names are also written in `index.html` (title and sharing text).
 
 ## Preview
 

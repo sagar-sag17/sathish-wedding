@@ -1,4 +1,4 @@
-/* Guest dress code: pick a celebration and Women / Men, then a colour. Each colour has its own outfit photos. */
+/* Guest dress code: pick a celebration and Women / Men, then a colour. Each colour has one picture showing its three outfits. */
 window.DressCode = (() => {
   function init(config) {
     const data = config.dressCode;
@@ -9,24 +9,39 @@ window.DressCode = (() => {
     const rack = () => data[state.event][state.who];
     const colour = () => rack().colours[state.colour];
     const eventTitle = () => config.events.find(e => e.id === state.event)?.title || state.event;
-    const photo = (i, c = colour()) => `photos/dress/${state.who}-${c.id}-${i + 1}.jpg`;
+    const picture = (folder, i) => `photos/${folder}/${state.event}-${state.who}-${i + 1}.jpg`;
 
-    function drawLooks() {
-      const c = colour();
-      [...el("looks").children].forEach((card, i) => {
-        const img = card.querySelector("img");
-        img.src = photo(i, c);
-        img.alt = `${rack().outfits[i]} in ${c.name}`;
-      });
+    function press(group, active) {
+      [...group.children].forEach((b, i) => b.setAttribute("aria-pressed", i === active));
     }
 
-    function summary() {
-      const c = colour(), outfit = rack().outfits[state.outfit];
+    // Everything that depends on the chosen colour.
+    function drawColour() {
+      const c = colour();
+      el("lookCard").style.setProperty("--c", c.hex);
+      el("fabric").style.backgroundImage = `url("${picture("swatches", state.colour)}")`;
       el("colourChoice").textContent = c.name;
+      el("colourTagline").textContent = c.tagline;
+      el("colourMood").textContent = c.mood;
       el("colourNote").textContent = c.note;
+      el("lookPhoto").src = picture("dress", state.colour);
+      el("lookPhoto").alt = `${c.outfits.join(", ")} in ${c.name}`;
+      el("looks").replaceChildren(...c.outfits.map((name, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = name;
+        b.addEventListener("click", () => { state.outfit = i; summary(); });
+        return b;
+      }));
+      press(el("swatches"), state.colour);
+      summary();
+    }
+
+    // The chosen outfit, and the message to share.
+    function summary() {
+      const c = colour(), outfit = c.outfits[state.outfit];
+      press(el("looks"), state.outfit);
       el("myLook").textContent = `Your look: ${outfit} in ${c.name}`;
-      [...el("swatches").children].forEach((b, i) => b.setAttribute("aria-pressed", i === state.colour));
-      [...el("looks").children].forEach((card, i) => card.setAttribute("aria-pressed", i === state.outfit));
       const text = `I’m a guest from the ${side().label} at ${config.bride.name} & ${config.groom.name}’s ${eventTitle()}! ` +
         `My outfit: ${outfit} in ${c.name}. What are you wearing? \u{1F339}`;
       const url = location.protocol.startsWith("http") ? `\n${location.href.split("#")[0]}` : "";
@@ -37,36 +52,28 @@ window.DressCode = (() => {
       el("sideNote").textContent = side().note;
       el("dressTip").textContent = rack().tip;
       state.colour = Math.min(state.colour, rack().colours.length - 1);
-      state.outfit = Math.min(state.outfit, rack().outfits.length - 1);
 
       el("swatches").replaceChildren(...rack().colours.map((c, i) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "swatch";
-        b.setAttribute("aria-label", c.name);
-        b.style.setProperty("--c", c.hex);
-        if (c.swatch) b.style.backgroundImage = `url("${c.swatch}")`;
-        b.append(Object.assign(document.createElement("span"), { textContent: c.name }));
-        b.addEventListener("click", () => { state.colour = i; drawLooks(); summary(); });
+        const dot = document.createElement("i");
+        dot.style.setProperty("--c", c.hex);
+        dot.style.backgroundImage = `url("${picture("swatches", i)}")`;
+        b.append(dot, c.name);
+        b.addEventListener("click", () => { state.colour = i; drawColour(); });
         return b;
       }));
 
-      el("looks").replaceChildren(...rack().outfits.map((name, i) => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "look";
-        const img = new Image();
-        img.draggable = false; img.decoding = "async";
-        const cap = document.createElement("span");
-        cap.textContent = name;
-        card.append(img, cap);
-        card.addEventListener("click", () => { state.outfit = i; summary(); });
-        return card;
-      }));
-      el("looks").scrollTo({ left: 0 });
-      drawLooks();
-      summary();
+      drawColour();
     }
+
+    // Tapping a person in the picture picks that outfit.
+    el("lookPhoto").addEventListener("click", e => {
+      const box = e.currentTarget.getBoundingClientRect();
+      state.outfit = Math.max(0, Math.min(2, Math.floor((e.clientX - box.left) / box.width * 3)));
+      summary();
+    });
 
     function bind(groupId, key, attr, before) {
       const group = el(groupId);
@@ -90,8 +97,8 @@ window.DressCode = (() => {
     el("surpriseBtn").addEventListener("click", () => {
       const pick = (n, not) => { let i; do i = Math.floor(Math.random() * n); while (n > 1 && i === not); return i; };
       state.colour = pick(rack().colours.length, state.colour);
-      state.outfit = pick(rack().outfits.length, state.outfit);
-      drawLooks(); summary();
+      state.outfit = pick(colour().outfits.length, state.outfit);
+      drawColour();
     });
 
     render();

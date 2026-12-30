@@ -135,8 +135,8 @@
 
     <!-- Gallery -->
     <section class="gallery" id="gallery">
-      <h2 class="title">Our Memories</h2>
-      <p class="subtitle">A collection of cherished moments, captured with love</p>
+      <h2 class="title">Highlights from Our Engagement</h2>
+      <p class="subtitle">The day our forever began, surrounded by the people we love</p>
       <div class="frame-card">
         <div class="photo-view"><div class="track" id="track"></div></div>
         <div class="frame-nav">
@@ -171,12 +171,21 @@
 
       <p class="side-note" id="sideNote"></p>
       <p class="dress-tip" id="dressTip" aria-live="polite"></p>
-      <div class="look-row" id="looks" role="group" aria-label="Outfit ideas"></div>
 
-      <div class="colour-bar">
-        <h3>Your colour <span id="colourChoice"></span></h3>
-        <div class="swatches" id="swatches" role="group" aria-label="Choose a colour"></div>
-        <p class="colour-note" id="colourNote" aria-live="polite"></p>
+      <div class="swatches" id="swatches" role="group" aria-label="Choose a colour"></div>
+
+      <article class="look-card" id="lookCard">
+        <div class="fabric" id="fabric" aria-hidden="true"></div>
+        <div aria-live="polite">
+          <h3 id="colourChoice"></h3>
+          <p class="tagline" id="colourTagline"></p>
+        </div>
+        <img class="look-photo" id="lookPhoto" width="590" height="616" alt="" draggable="false">
+        <div class="looks" id="looks" role="group" aria-label="Choose an outfit"></div>
+        <p class="recommended"><b>Recommended:</b> <span id="colourMood"></span><span class="rec-note" id="colourNote"></span></p>
+      </article>
+
+      <div class="look-share">
         <p class="my-look" id="myLook" aria-live="polite"></p>
         <div class="studio-actions">
           <button class="btn ghost" id="surpriseBtn" type="button">✨ Surprise me</button>
